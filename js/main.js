@@ -142,7 +142,7 @@
   const header = $('.site-header');
   const navToggle = $('.nav-toggle');
   const nav = $('#primary-nav');
-  const desktopNav = window.matchMedia('(min-width: 1100px)');
+  const desktopNav = window.matchMedia('(min-width: 1200px)');
 
   const setNavOpen = (open) => {
     navToggle.setAttribute('aria-expanded', String(open));
@@ -303,6 +303,15 @@
     window.setTimeout(() => $('#fullName').focus({ preventScroll: true }), prefersReducedMotion ? 0 : 600);
   });
 
+  // Any link with data-preselect (e.g. the GCC call to action) pre-selects a form service
+  $$('[data-preselect]').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (!serviceSelect) return;
+      serviceSelect.value = link.dataset.preselect;
+      serviceSelect.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  });
+
   /* ---------------------------------------------------------
    * 4. Approach tabs (roving tabindex, arrow-key support)
    * ------------------------------------------------------- */
@@ -461,7 +470,7 @@
   /* ---------------------------------------------------------
    * 6. Scroll reveal & count-up stats
    * ------------------------------------------------------- */
-  const revealTargets = $$('.section-head, .service-card, .solution-card, .process, .about-copy, .about-panel, .office-card, .map-card, .contact-info, .contact-form');
+  const revealTargets = $$('.section-head, .service-card, .gcc-market, .gcc-model, .gcc-steps, .gcc-cta, .solution-card, .process, .about-copy, .about-panel, .office-card, .map-card, .contact-info, .contact-form');
 
   const animateCount = (el) => {
     const target = Number(el.dataset.count);
